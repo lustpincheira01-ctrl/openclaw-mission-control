@@ -52,21 +52,21 @@ export function DashboardSidebar() {
           : "unknown";
   const statusLabel =
     systemStatus === "operational"
-      ? "All systems operational"
+      ? "Todos los sistemas operativos"
       : systemStatus === "unknown"
-        ? "System status unavailable"
-        : "System degraded";
+        ? "Estado del sistema no disponible"
+        : "Sistema degradado";
 
   return (
     <aside className="flex h-full w-64 flex-col border-r border-slate-200 bg-white">
       <div className="flex-1 px-3 py-4">
         <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-          Navigation
+          Navegación
         </p>
         <nav className="mt-3 space-y-4 text-sm">
           <div>
             <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Overview
+              Resumen
             </p>
             <div className="mt-1 space-y-1">
               <Link
@@ -91,14 +91,14 @@ export function DashboardSidebar() {
                 )}
               >
                 <Activity className="h-4 w-4" />
-                Live feed
+                Feed en vivo
               </Link>
             </div>
           </div>
 
           <div>
             <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Boards
+              Tableros
             </p>
             <div className="mt-1 space-y-1">
               <Link
@@ -111,7 +111,7 @@ export function DashboardSidebar() {
                 )}
               >
                 <Folder className="h-4 w-4" />
-                Board groups
+                Grupos de tableros
               </Link>
               <Link
                 href="/boards"
@@ -123,7 +123,7 @@ export function DashboardSidebar() {
                 )}
               >
                 <LayoutGrid className="h-4 w-4" />
-                Boards
+                Tableros
               </Link>
               <Link
                 href="/tags"
@@ -135,7 +135,7 @@ export function DashboardSidebar() {
                 )}
               >
                 <Tags className="h-4 w-4" />
-                Tags
+                Etiquetas
               </Link>
               <Link
                 href="/approvals"
@@ -147,7 +147,7 @@ export function DashboardSidebar() {
                 )}
               >
                 <CheckCircle2 className="h-4 w-4" />
-                Approvals
+                Aprobaciones
               </Link>
               {isAdmin ? (
                 <Link
@@ -160,7 +160,7 @@ export function DashboardSidebar() {
                   )}
                 >
                   <Settings className="h-4 w-4" />
-                  Custom fields
+                  Campos personalizados
                 </Link>
               ) : null}
             </div>
@@ -170,7 +170,7 @@ export function DashboardSidebar() {
             {isAdmin ? (
               <>
                 <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  Skills
+                  Habilidades
                 </p>
                 <div className="mt-1 space-y-1">
                   <Link
@@ -184,7 +184,7 @@ export function DashboardSidebar() {
                     )}
                   >
                     <Store className="h-4 w-4" />
-                    Marketplace
+                    Mercado
                   </Link>
                   <Link
                     href="/skills/packs"
@@ -196,7 +196,7 @@ export function DashboardSidebar() {
                     )}
                   >
                     <Boxes className="h-4 w-4" />
-                    Packs
+                    Paquetes
                   </Link>
                 </div>
               </>
@@ -205,7 +205,7 @@ export function DashboardSidebar() {
 
           <div>
             <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Administration
+              Administración
             </p>
             <div className="mt-1 space-y-1">
               <Link
@@ -218,7 +218,7 @@ export function DashboardSidebar() {
                 )}
               >
                 <Building2 className="h-4 w-4" />
-                Organization
+                Organización
               </Link>
               {isAdmin ? (
                 <Link
@@ -245,7 +245,7 @@ export function DashboardSidebar() {
                   )}
                 >
                   <Bot className="h-4 w-4" />
-                  Agents
+                  Agentes
                 </Link>
               ) : null}
             </div>

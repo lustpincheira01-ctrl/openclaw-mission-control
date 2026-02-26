@@ -49,7 +49,7 @@ const columns: Array<{
   badge: string;
 }> = [
   {
-    title: "Inbox",
+    title: "Bandeja de entrada",
     status: "inbox",
     dot: "bg-slate-400",
     accent: "hover:border-slate-400 hover:bg-slate-50",
@@ -57,7 +57,7 @@ const columns: Array<{
     badge: "bg-slate-100 text-slate-600",
   },
   {
-    title: "In Progress",
+    title: "En progreso",
     status: "in_progress",
     dot: "bg-purple-500",
     accent: "hover:border-purple-400 hover:bg-purple-50",
@@ -65,7 +65,7 @@ const columns: Array<{
     badge: "bg-purple-100 text-purple-700",
   },
   {
-    title: "Review",
+    title: "Revisión",
     status: "review",
     dot: "bg-indigo-500",
     accent: "hover:border-indigo-400 hover:bg-indigo-50",
@@ -73,7 +73,7 @@ const columns: Array<{
     badge: "bg-indigo-100 text-indigo-700",
   },
   {
-    title: "Done",
+    title: "Hecho",
     status: "done",
     dot: "bg-green-500",
     accent: "hover:border-green-400 hover:bg-green-50",
@@ -103,7 +103,7 @@ const resolveDueState = (
 
   const isOverdue = task.status !== "done" && date.getTime() < Date.now();
   return {
-    due: isOverdue ? `Overdue · ${dueLabel}` : dueLabel,
+    due: isOverdue ? `Vencido · ${dueLabel}` : dueLabel,
     isOverdue,
   };
 };
@@ -451,20 +451,20 @@ export const TaskBoard = memo(function TaskBoard({
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                   {(
                     [
-                      { key: "all", label: "All", count: reviewCounts.all },
+                      { key: "all", label: "Todos", count: reviewCounts.all },
                       {
                         key: "approval_needed",
-                        label: "Approval needed",
+                        label: "Aprobación requerida",
                         count: reviewCounts.approval_needed,
                       },
                       {
                         key: "waiting_lead",
-                        label: "Lead review",
+                        label: "Revisión del líder",
                         count: reviewCounts.waiting_lead,
                       },
                       {
                         key: "blocked",
-                        label: "Blocked",
+                        label: "Bloqueado",
                         count: reviewCounts.blocked,
                       },
                     ] as const

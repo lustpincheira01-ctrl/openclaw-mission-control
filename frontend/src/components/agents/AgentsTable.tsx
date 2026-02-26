@@ -72,7 +72,7 @@ export function AgentsTable({
   columnOrder,
   disableSorting = false,
   stickyHeader = false,
-  emptyMessage = "No agents found.",
+  emptyMessage = "No se encontraron agentes.",
   emptyState,
   onDelete,
 }: AgentsTableProps) {
@@ -103,7 +103,7 @@ export function AgentsTable({
     const baseColumns: ColumnDef<AgentRead>[] = [
       {
         accessorKey: "name",
-        header: "Agent",
+        header: "Agente",
         cell: ({ row }) =>
           linkifyCell({
             href: `/agents/${row.original.id}`,
@@ -113,12 +113,12 @@ export function AgentsTable({
       },
       {
         accessorKey: "status",
-        header: "Status",
+        header: "Estado",
         cell: ({ row }) => pillCell(row.original.status),
       },
       {
         accessorKey: "openclaw_session_id",
-        header: "Session",
+        header: "Sesión",
         cell: ({ row }) => (
           <span className="text-sm text-slate-700">
             {truncate(row.original.openclaw_session_id)}
@@ -127,7 +127,7 @@ export function AgentsTable({
       },
       {
         accessorKey: "board_id",
-        header: "Board",
+        header: "Tablero",
         cell: ({ row }) => {
           const boardId = row.original.board_id;
           if (!boardId) {
@@ -143,13 +143,13 @@ export function AgentsTable({
       },
       {
         accessorKey: "last_seen_at",
-        header: "Last seen",
+        header: "Visto por última vez",
         cell: ({ row }) =>
           dateCell(row.original.last_seen_at, { relative: true }),
       },
       {
         accessorKey: "updated_at",
-        header: "Updated",
+        header: "Actualizado",
         cell: ({ row }) => dateCell(row.original.updated_at),
       },
     ];

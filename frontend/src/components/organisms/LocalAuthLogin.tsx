@@ -27,16 +27,16 @@ async function validateLocalToken(token: string): Promise<string | null> {
       },
     });
   } catch {
-    return "Unable to reach backend to validate token.";
+    return "No se puede conectar al servidor para validar el token.";
   }
 
   if (response.ok) {
     return null;
   }
   if (response.status === 401 || response.status === 403) {
-    return "Token is invalid.";
+    return "El token no es válido.";
   }
-  return `Unable to validate token (HTTP ${response.status}).`;
+  return `No se pudo validar el token (HTTP ${response.status}).`;
 }
 
 type LocalAuthLoginProps = {
@@ -54,12 +54,12 @@ export function LocalAuthLogin({ onAuthenticated }: LocalAuthLoginProps) {
     event.preventDefault();
     const cleaned = token.trim();
     if (!cleaned) {
-      setError("Bearer token is required.");
+      setError("El Token Bearer es requerido.");
       return;
     }
     if (cleaned.length < LOCAL_AUTH_TOKEN_MIN_LENGTH) {
       setError(
-        `Bearer token must be at least ${LOCAL_AUTH_TOKEN_MIN_LENGTH} characters.`,
+        `El Token Bearer debe tener al menos ${LOCAL_AUTH_TOKEN_MIN_LENGTH} caracteres.`,
       );
       return;
     }
@@ -88,7 +88,7 @@ export function LocalAuthLogin({ onAuthenticated }: LocalAuthLoginProps) {
         <CardHeader className="space-y-5 border-b border-[color:var(--border)] pb-5">
           <div className="flex items-center justify-between">
             <span className="rounded-full border border-[color:var(--border)] bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-              Self-host mode
+              Modo autoalojado
             </span>
             <div className="rounded-xl bg-[color:var(--accent-soft)] p-2 text-[color:var(--accent)]">
               <Lock className="h-5 w-5" />
@@ -96,10 +96,10 @@ export function LocalAuthLogin({ onAuthenticated }: LocalAuthLoginProps) {
           </div>
           <div className="space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight text-strong">
-              Local Authentication
+              Autenticación local
             </h1>
             <p className="text-sm text-muted">
-              Enter your access token to unlock Mission Control.
+              Ingresa tu token de acceso para acceder a Mission Control.
             </p>
           </div>
         </CardHeader>
@@ -110,14 +110,14 @@ export function LocalAuthLogin({ onAuthenticated }: LocalAuthLoginProps) {
                 htmlFor="local-auth-token"
                 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted"
               >
-                Access token
+                Token de acceso
               </label>
               <Input
                 id="local-auth-token"
                 type="password"
                 value={token}
                 onChange={(event) => setToken(event.target.value)}
-                placeholder="Paste token"
+                placeholder="Pega el token"
                 autoFocus
                 disabled={isValidating}
                 className="font-mono"
@@ -129,7 +129,7 @@ export function LocalAuthLogin({ onAuthenticated }: LocalAuthLoginProps) {
               </p>
             ) : (
               <p className="text-xs text-muted">
-                Token must be at least {LOCAL_AUTH_TOKEN_MIN_LENGTH} characters.
+                El token debe tener al menos {LOCAL_AUTH_TOKEN_MIN_LENGTH} caracteres.
               </p>
             )}
             <Button
@@ -138,7 +138,7 @@ export function LocalAuthLogin({ onAuthenticated }: LocalAuthLoginProps) {
               size="lg"
               disabled={isValidating}
             >
-              {isValidating ? "Validating..." : "Continue"}
+              {isValidating ? "Validando..." : "Continuar"}
             </Button>
           </form>
         </CardContent>

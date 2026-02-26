@@ -105,19 +105,19 @@ export function TaskCard({
           {isBlocked ? (
             <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-rose-700">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-              Blocked{blockedByCount > 0 ? ` · ${blockedByCount}` : ""}
+              Bloqueado{blockedByCount > 0 ? ` · ${blockedByCount}` : ""}
             </div>
           ) : null}
           {hasPendingApproval ? (
             <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-amber-700">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-              Approval needed · {approvalsPendingCount}
+              Aprobación requerida · {approvalsPendingCount}
             </div>
           ) : null}
           {needsLeadReview ? (
             <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-indigo-700">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-              Waiting for lead review
+              Esperando revisión del líder
             </div>
           ) : null}
           {visibleTags.length ? (
@@ -156,7 +156,7 @@ export function TaskCard({
       <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
         <div className="flex items-center gap-2">
           <UserCircle className="h-4 w-4 text-slate-400" />
-          <span>{assignee ?? "Unassigned"}</span>
+          <span>{assignee ?? "Sin asignar"}</span>
         </div>
         {due ? (
           <div
